@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Golden star over a teal paddle, with sparkles and a small heart,
+     on a deep purple background (see colors.xml). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- soft glow behind the star -->
+    <path
+        android:fillColor="#33FFC107"
+        android:pathData="M54,14 a30,30 0 1,0 0.1,0 Z" />
+
+    <!-- sparkles -->
+    <path
+        android:fillColor="#FFF59D"
+        android:pathData="M24.0,20.0 L25.6,23.8 L29.7,24.1 L26.6,26.8 L27.5,30.9 L24.0,28.7 L20.5,30.9 L21.4,26.8 L18.3,24.1 L22.4,23.8 Z" />
+    <path
+        android:fillColor="#B2EBF2"
+        android:pathData="M84.0,65.0 L85.3,68.2 L88.8,68.5 L86.1,70.7 L86.9,74.0 L84.0,72.2 L81.1,74.0 L81.9,70.7 L79.2,68.5 L82.7,68.2 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,58 m-1.6,0 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M90,40 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+
+    <!-- small heart, top right -->
+    <path
+        android:fillColor="#FF4081"
+        android:pathData="M82,32.5 C74.5,27.5 73,20 78,17.2 C80.4,15.9 82,17.6 82,19.2 C82,17.6 83.6,15.9 86,17.2 C91,20 89.5,27.5 82,32.5 Z" />
+
+    <!-- big golden star -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M54.0,17.0 L61.1,34.2 L79.7,35.7 L65.6,47.8 L69.9,65.8 L54.0,56.1 L38.1,65.8 L42.4,47.8 L28.3,35.7 L46.9,34.2 Z" />
+    <!-- star highlight -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M54.0,17.0 L61.1,34.2 L54.0,38.0 L46.9,34.2 Z" />
+
+    <!-- teal paddle -->
+    <path
+        android:fillColor="#00C8B4"
+        android:pathData="M26,78 h56 a7,7 0 0,1 7,7 a7,7 0 0,1 -7,7 h-56 a7,7 0 0,1 -7,-7 a7,7 0 0,1 7,-7 Z" />
+    <path
+        android:fillColor="#66E0D2"
+        android:pathData="M30,80.5 h48 a3,3 0 0,1 3,3 h-54 a3,3 0 0,1 3,-3 Z" />
+</vector>
