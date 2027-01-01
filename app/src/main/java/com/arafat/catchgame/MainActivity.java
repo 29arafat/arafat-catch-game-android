@@ -60,11 +60,6 @@ public class MainActivity extends Activity {
     }
 
     private void showModule(GameModule module) {
-        if (!module.playable) {
-            Toast.makeText(this, module.title + " is coming soon!",
-                    Toast.LENGTH_SHORT).show();
-            return;
-        }
         onHomeScreen = false;
         setContentView(module.createView(this, settings, this::showHome));
     }
@@ -139,12 +134,12 @@ public class MainActivity extends Activity {
             float h = getHeight();
             drawBackground(canvas);
 
-            drawText(canvas, "Arafat Games", w / 2f, h * 0.095f,
-                    w * 0.105f, theme.text, true, Paint.Align.CENTER);
+            drawText(canvas, "Arafat Game Center", w / 2f, h * 0.095f,
+                    w * 0.088f, theme.text, true, Paint.Align.CENTER);
             drawText(canvas, "Pick a game module", w / 2f, h * 0.135f,
                     w * 0.045f, theme.muted, false, Paint.Align.CENTER);
             if (settings.bestScore() > 0) {
-                drawText(canvas, "Best score: " + settings.bestScore(),
+                drawText(canvas, "Best Catch Stars score: " + settings.bestScore(),
                         w / 2f, h * 0.172f, w * 0.042f, theme.golden,
                         true, Paint.Align.CENTER);
             }
@@ -153,24 +148,22 @@ public class MainActivity extends Activity {
             cardRects.clear();
             float cardX = w * 0.06f;
             float cardW = w * 0.88f;
-            float cardH = h * 0.102f;
-            float gap = h * 0.016f;
+            float cardH = h * 0.118f;
+            float gap = h * 0.020f;
             float y = h * 0.205f;
             for (GameModule module : modules) {
                 RectF card = new RectF(cardX, y, cardX + cardW, y + cardH);
                 cardRects.add(card);
                 drawRoundRect(canvas, card, theme.panel);
-                if (module.playable) {
-                    paint.setStyle(Paint.Style.STROKE);
-                    paint.setStrokeWidth(w * 0.005f);
-                    paint.setColor(theme.accent);
-                    float radius = Math.min(card.width(), card.height()) * 0.22f;
-                    canvas.drawRoundRect(card, radius, radius, paint);
-                }
+                paint.setStyle(Paint.Style.STROKE);
+                paint.setStrokeWidth(w * 0.005f);
+                paint.setColor(theme.accent);
+                float radius = Math.min(card.width(), card.height()) * 0.22f;
+                canvas.drawRoundRect(card, radius, radius, paint);
                 float circleCx = cardX + cardH * 0.55f;
                 float circleCy = y + cardH / 2f;
                 paint.setStyle(Paint.Style.FILL);
-                paint.setColor(module.playable ? theme.paddle : theme.muted);
+                paint.setColor(theme.paddle);
                 canvas.drawCircle(circleCx, circleCy, cardH * 0.36f, paint);
                 drawText(canvas, module.symbol, circleCx,
                         circleCy + cardH * 0.16f, cardH * 0.44f,
@@ -185,13 +178,13 @@ public class MainActivity extends Activity {
                         textX, y + cardH * 0.72f,
                         w * 0.036f, theme.muted, false, Paint.Align.LEFT);
 
-                String badge = module.playable ? "PLAY" : "SOON";
+                String badge = "PLAY";
                 float badgeW = w * 0.155f;
                 RectF badgeRect = new RectF(cardX + cardW - badgeW - w * 0.03f,
                         y + cardH * 0.30f, cardX + cardW - w * 0.03f,
                         y + cardH * 0.70f);
                 drawRoundRect(canvas, badgeRect,
-                        module.playable ? theme.accent : theme.muted);
+                        theme.accent);
                 drawText(canvas, badge, badgeRect.centerX(),
                         badgeRect.centerY() + cardH * 0.085f,
                         w * 0.036f, Color.WHITE, true, Paint.Align.CENTER);
@@ -321,7 +314,7 @@ public class MainActivity extends Activity {
                         rect.centerY() + diffH * 0.14f, w * 0.045f,
                         selected ? Color.WHITE : theme.text, true, Paint.Align.CENTER);
             }
-            drawText(canvas, "Easy: slower, 5 lives \u00b7 Medium: 3 lives \u00b7 Hard: faster, more rocks",
+            drawText(canvas, "Easy: slower, 5 lives \u00b7 Medium: 3 lives \u00b7 Hard: faster",
                     w / 2f, diffY + diffH + h * 0.032f, w * 0.034f,
                     theme.muted, false, Paint.Align.CENTER);
 
