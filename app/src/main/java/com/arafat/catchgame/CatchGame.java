@@ -293,7 +293,7 @@ public class CatchGame extends View {
         } else if (type == ItemType.ALIEN) {
             alienCooldown = alienCooldownSeconds();
         }
-        float radius = getWidth() * (type.isEnemy()
+        float radius = getWidth() * ((type == ItemType.ROCK || type == ItemType.ALIEN)
                 ? 0.045f + random.nextFloat() * 0.015f
                 : 0.035f + random.nextFloat() * 0.02f);
         float x = radius + random.nextFloat() * Math.max(1f, getWidth() - radius * 2f);
