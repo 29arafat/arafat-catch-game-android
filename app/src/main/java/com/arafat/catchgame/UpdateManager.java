@@ -162,7 +162,7 @@ public final class UpdateManager {
                 return;
             }
             DownloadManager.Request request = new DownloadManager.Request(Uri.parse(apkUrl));
-            request.setTitle("Arafat Catch Game update");
+            request.setTitle("Arafat Game Center update");
             request.setDescription("Downloading the latest version");
             request.setMimeType("application/vnd.android.package-archive");
             request.setNotificationVisibility(
@@ -268,7 +268,7 @@ public final class UpdateManager {
                 context.startActivity(settings);
             } catch (Exception e) {
                 Toast.makeText(context,
-                        "Open Settings > Apps > Arafat Catch Game > Install unknown apps "
+                        "Open Settings > Apps > Arafat Game Center > Install unknown apps "
                                 + "and allow it, then check for updates again.",
                         Toast.LENGTH_LONG).show();
             }
