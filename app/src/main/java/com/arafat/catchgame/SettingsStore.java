@@ -6,9 +6,11 @@ import android.content.SharedPreferences;
 /** Persists theme, difficulty, auto-update preference and best score. */
 public class SettingsStore {
     public enum Difficulty {
-        EASY("Easy", 0.72f, 1.15f, 5, 0.035f),
-        MEDIUM("Medium", 1.0f, 1.0f, 3, 0.07f),
-        HARD("Hard", 1.32f, 0.78f, 3, 0.115f);
+        // Cosmic rocks are rare in v3.0: a 1-2% spawn chance, and CatchGame
+        // additionally enforces a long cooldown between rocks and aliens.
+        EASY("Easy", 0.72f, 1.15f, 5, 0.010f),
+        MEDIUM("Medium", 1.0f, 1.0f, 3, 0.015f),
+        HARD("Hard", 1.32f, 0.78f, 3, 0.020f);
 
         public final String label;
         /** Multiplier on falling speed. */
@@ -79,6 +81,22 @@ public class SettingsStore {
     public void saveBestScore(int score) {
         if (score > bestScore()) {
             prefs.edit().putInt("best_score", score).apply();
+        }
+    }
+
+    /** Best score for one game module, e.g. "snake", "rocket", "blocks". */
+    public int bestScore(String moduleId) {
+        if ("catch_stars".equals(moduleId)) {
+            return bestScore();
+        }
+        return prefs.getInt("best_score_" + moduleId, 0);
+    }
+
+    public void saveBestScore(String moduleId, int score) {
+        if ("catch_stars".equals(moduleId)) {
+            saveBestScore(score);
+        } else if (score > bestScore(moduleId)) {
+            prefs.edit().putInt("best_score_" + moduleId, score).apply();
         }
     }
 }
