@@ -15,21 +15,16 @@ public final class ModuleRegistry {
     public static List<GameModule> modules() {
         return Arrays.asList(
                 new CatchStarsModule(),
-                new ComingSoonModule("snake", "Cosmic Snake",
-                        "Eat stars, grow longer, don't bite yourself", "\uD83D\uDC0D"),
-                new ComingSoonModule("memory", "Memory Match",
-                        "Flip the cards and find every pair", "\uD83C\uDCCF"),
-                new ComingSoonModule("flappy", "Rocket Rush",
-                        "Tap to fly the rocket through the gates", "\uD83D\uDE80"),
-                new ComingSoonModule("blocks", "Block Breaker",
-                        "Bounce the ball and smash every brick", "\uD83E\uDDF1")
+                new SnakeModule(),
+                new RocketModule(),
+                new BlockBreakerModule()
         );
     }
 
     private static class CatchStarsModule extends GameModule {
         CatchStarsModule() {
             super("catch_stars", "Catch Stars",
-                    "Drag the paddle, catch stars and power-ups, dodge cosmic rocks",
+                    "Magnet, pulsar & shield vs rocks and aliens",
                     "\u2605", true);
         }
 
@@ -39,14 +34,42 @@ public final class ModuleRegistry {
         }
     }
 
-    private static class ComingSoonModule extends GameModule {
-        ComingSoonModule(String id, String title, String subtitle, String symbol) {
-            super(id, title, subtitle, symbol, false);
+    private static class SnakeModule extends GameModule {
+        SnakeModule() {
+            super("snake", "Cosmic Snake",
+                    "Eat stars, grow longer, don't bite yourself",
+                    "\uD83D\uDC0D", true);
         }
 
         @Override
         public View createView(Activity activity, SettingsStore settings, Runnable onExit) {
-            return null;
+            return new SnakeGame(activity, settings, onExit);
+        }
+    }
+
+    private static class RocketModule extends GameModule {
+        RocketModule() {
+            super("rocket", "Rocket Rush",
+                    "Dodge asteroids and grab stars at speed",
+                    "\uD83D\uDE80", true);
+        }
+
+        @Override
+        public View createView(Activity activity, SettingsStore settings, Runnable onExit) {
+            return new RocketGame(activity, settings, onExit);
+        }
+    }
+
+    private static class BlockBreakerModule extends GameModule {
+        BlockBreakerModule() {
+            super("blocks", "Block Breaker",
+                    "Bounce the ball and smash every brick",
+                    "\uD83E\uDDF1", true);
+        }
+
+        @Override
+        public View createView(Activity activity, SettingsStore settings, Runnable onExit) {
+            return new BlockBreakerGame(activity, settings, onExit);
         }
     }
 }
